@@ -20,10 +20,10 @@ def create_tables():
             device_type TEXT NOT NULL,
             state TEXT NOT NULL,
             priority TEXT NOT NULL,
-            charge_percent INTEGER
-            capacity INTEGER
-            cycle_duration INTEGER
-            power_or_btu INTEGER
+            charge_percent INTEGER,
+            capacity INTEGER,
+            cycle_duration INTEGER,
+            power_or_btu INTEGER,
             output_power INTEGER
         )
     """)
