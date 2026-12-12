@@ -1,0 +1,54 @@
+/* Main container for the emergency mode page. */
+.emergency-page {
+    min-height: 100vh;
+    padding: 32px;
+    background-color: #17191f;
+    color: #ffffff;
+}
+
+/* Page heading and introduction. */
+.emergency-page h1 {
+    color: #ffffff;
+    margin-top: 24px;
+}
+
+/* Separate emergency sections from the dark background. */
+.emergency-page section {
+    background-color: #292c34;
+    color: #ffffff;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 12px;
+}
+
+/* Keep navigation buttons comfortable to use. */
+.emergency-page button {
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+/* Individual action cards inside the emergency checklist. */
+.emergency-page .emergency-action {
+    background-color: #363a44;
+    border-left: 4px solid #f0c46e;
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 12px;
+}
+
+/* Make action headings easy to distinguish. */
+.emergency-page .emergency-action h3 {
+    color: #f0c46e;
+    margin-top: 0;
+}
+
+/* Space emergency safety tips for easy reading. */
+.emergency-page .emergency-tips {
+    padding-left: 24px;
+    line-height: 1.7;
+}
+
+/* Separate individual safety recommendations. */
+.emergency-page .emergency-tips li {
+    margin-bottom: 10px;
+}

@@ -1,0 +1,54 @@
+/* Main container for the power restoration page. */
+.recovery-page {
+    min-height: 100vh;
+    padding: 32px;
+    background-color: #edf5f1;
+    color: #17362b;
+}
+
+/* Recovery page heading. */
+.recovery-page h1 {
+    color: #176345;
+    margin-top: 24px;
+}
+
+/* Cards containing recovery information. */
+.recovery-page section {
+    background-color: #ffffff;
+    color: #17362b;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 12px;
+    border: 1px solid #d5e5db;
+}
+
+/* Navigation and action buttons. */
+.recovery-page button {
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+/* Individual actions in the recovery checklist. */
+.recovery-page .recovery-action {
+    background-color: #f3faf6;
+    border-left: 4px solid #27845b;
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 12px;
+}
+
+/* Highlight the recovery step number. */
+.recovery-page .recovery-action h3 {
+    color: #176345;
+    margin-top: 0;
+}
+
+/* Highlight safe power restoration guidance. */
+.recovery-page .recovery-safety-note {
+    padding: 14px;
+    background-color: #fff8e6;
+    color: #594514;
+    border-left: 4px solid #c99427;
+    border-radius: 8px;
+    line-height: 1.5;
+}

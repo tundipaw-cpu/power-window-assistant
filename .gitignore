@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node
+node_modules/
+dist/
+
+# Environment files
+.env
+
+# System / editor
+.DS_Store
+Thumbs.db
+# Local SQLite database - keep user data out of Git
+backend/power_window.db
