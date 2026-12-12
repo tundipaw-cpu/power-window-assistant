@@ -1,5 +1,7 @@
 import './UnexpectedOutage.css'
 import { useState, useEffect } from 'react'
+import { API_URL } from './config'
+
 function UnexpectedOutage({ onBack, onPowerRestored }) {
     const [emergencyPlan, setEmergencyPlan] = useState(null)
     const [emergencyError, setEmergencyError] = useState('')
@@ -9,12 +11,12 @@ function UnexpectedOutage({ onBack, onPowerRestored }) {
         setEmergencyLoading(true)
         setEmergencyError('')
         try {
-            const response = await fetch('http://127.0.0.1:8000/evaluate-unexpected-outage')
+            const response = await fetch(`${API_URL}/evaluate-unexpected-outage`)
             if (!response.ok) {
                 throw new Error(`Backend returned ${response.status}`)
             }
             const data = await response.json()
-            const devicesResponse = await fetch('http://127.0.0.1:8000/devices')
+            const devicesResponse = await fetch(`${API_URL}/devices`)
             if (!devicesResponse.ok) {
                 throw new Error(`Devices API returned ${devicesResponse.status}`)
             }

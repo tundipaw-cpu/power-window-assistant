@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import UnexpectedOutage from './UnexpectedOutage'
 import PowerRestored from './PowerRestored'
+import { API_URL } from './config'
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home')
@@ -28,7 +29,7 @@ function App() {
 
 
   useEffect(() => {
-    fetch('http://127.0.0.1:8000/health')
+    fetch(`${API_URL}/health`)
       .then((response) => response.json())
       .then((data) => {
         if (data.status === 'ok') {
@@ -50,7 +51,7 @@ function App() {
       alert('Charge must be between 0 and 100')
       return
     }
-    const response = await fetch('http://127.0.0.1:8000/devices', {
+    const response = await fetch(`${API_URL}/devices`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -101,7 +102,7 @@ function App() {
     setOutputPower('')
   }
   const loadDevices = async () => {
-    const response = await fetch('http://127.0.0.1:8000/devices')
+    const response = await fetch(`${API_URL}/devices`)
     const data = await response.json()
 
     setDevices(data.devices)
@@ -110,7 +111,7 @@ function App() {
     console.log('Deleting device:', deviceId)
 
     const response = await fetch(
-      `http://127.0.0.1:8000/devices/${deviceId}`,
+      `${API_URL}/devices/${deviceId}`,
       {
         method: 'DELETE',
       }
@@ -172,7 +173,7 @@ function App() {
 
       // Send the edited values to the FastAPI backend.
       const response = await fetch(
-        `http://127.0.0.1:8000/devices/${editingDeviceId}`,
+        `${API_URL}/devices/${editingDeviceId}`,
         {
           method: 'PATCH',
           headers: {
@@ -197,7 +198,7 @@ function App() {
     }
   }
   const loadDeviceProfiles = async () => {
-    const response = await fetch('http://127.0.0.1:8000/device-profiles')
+    const response = await fetch(`${API_URL}/device-profiles`)
     const data = await response.json()
 
     setDeviceProfiles(data.profiles)
@@ -206,7 +207,7 @@ function App() {
     try {
 
       setReadinessError('')
-      const response = await fetch('http://127.0.0.1:8000/evaluate-all')
+      const response = await fetch(`${API_URL}/evaluate-all`)
       if (!response.ok) {
         throw new Error(`Backend returned ${response.status}`)
       }
@@ -223,7 +224,7 @@ function App() {
     setPlannedOutage('')
     try {
       const response = await fetch(
-        `http://127.0.0.1:8000/evaluate-planned-outage?time_until_outage_minutes=${outageMinutes}`
+        `${API_URL}/evaluate-planned-outage?time_until_outage_minutes=${outageMinutes}`
       )
       if (!response.ok) {
         throw new Error(`Backend returned ${response.status}`)

@@ -1,5 +1,7 @@
 import './PowerRestored.css'
 import { useState, useEffect } from 'react'
+import { API_URL } from './config'
+
 function PowerRestored({ onBack }) {
     // Store the recovery plan returned by FastAPI.
     const [recoveryPlan, setRecoveryPlan] = useState(null)
@@ -19,7 +21,7 @@ function PowerRestored({ onBack }) {
         try {
             // Request the latest recovery plan from FastAPI.
             const planResponse = await fetch(
-                'http://127.0.0.1:8000/evaluate-power-restored'
+                `${API_URL}/evaluate-power-restored`
             )
 
             if (!planResponse.ok) {
@@ -28,7 +30,7 @@ function PowerRestored({ onBack }) {
 
             // Request device names from the shared SQLite-backed API.
             const devicesResponse = await fetch(
-                'http://127.0.0.1:8000/devices'
+                `${API_URL}/devices`
             )
 
             if (!devicesResponse.ok) {
