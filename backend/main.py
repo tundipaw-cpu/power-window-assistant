@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
 from database import get_connection, create_tables
@@ -14,6 +15,16 @@ from rule_engine import evaluate_power_restored_plan
 app = FastAPI()
 create_tables()
 app.include_router(devices_router)
+
+deployment_origins = os.getenv("CORS_ORIGINS", "")
+
+allowed_origins = ["http://localhost:5173"]
+
+allowed_origins.extend(
+    origin.strip().rstrip("/")
+    for origin in deployment_origins.split(",")
+    if origin.strip
+)
 
 app.add_middleware(
     CORSMiddleware,
