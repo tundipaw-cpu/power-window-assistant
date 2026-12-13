@@ -23,13 +23,13 @@ allowed_origins = ["http://localhost:5173"]
 allowed_origins.extend(
     origin.strip().rstrip("/")
     for origin in deployment_origins.split(",")
-    if origin.strip
+    if origin.strip()
 )
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
-    allow_credentials=True,
+    allow_origins=allowed_origins,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
