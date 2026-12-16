@@ -52,3 +52,8 @@
 .emergency-page .emergency-tips li {
     margin-bottom: 10px;
 }
+
+/* Keep emergency section headings readable on dark backgrounds. */
+.emergency-page h2 {
+    color: #f3f6fa;
+}

@@ -63,7 +63,7 @@ function PowerRestored({ onBack }) {
     return (
         <main className='recovery-page'>
             <button type='button' onClick={onBack}>
-                Back to home
+                Return to Normal
             </button>
             <h1>Power Restored</h1>
             <button type="button" onClick={loadRecoveryPlan} disabled={recoveryLoading}>
@@ -126,8 +126,7 @@ function PowerRestored({ onBack }) {
             <section>
                 <h2>Recovery Guidance</h2>
                 <p>
-                    Restore essential devices carefully. Avoid switching
-                    multiple high-power appliances pn simulaneously.
+                    Restore essential devices carefully. Avoid switching on multiple high-power appliances simultaneously.
                 </p>
             </section>
         </main>
